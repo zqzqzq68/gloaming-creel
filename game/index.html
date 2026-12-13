@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gloaming Creel — one evening, twelve species</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d1626;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #f4ead8;
+  }
+  #frame {
+    width: min(1280px, 98vw);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    border-radius: 14px;
+    overflow: hidden;
+    line-height: 0;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  #how {
+    max-width: 1280px;
+    width: 98vw;
+    line-height: 1.55;
+    font-size: 15px;
+    color: rgba(244, 234, 216, 0.82);
+    padding: 12px 6px 22px;
+    text-align: center;
+  }
+  #how b { color: #e8c96a; font-weight: 700; }
+  body.shot { justify-content: flex-start; }
+  body.shot #frame { width: 1280px; border-radius: 0; box-shadow: none; }
+  body.shot #how { display: none; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" width="1280" height="720"></canvas>
+</div>
+<p id="how">
+  <b>The Gloaming Creel.</b> Hold <b>SPACE</b> or the mouse to charge a cast, release to aim for the
+  shallows, the reed beds or the deep channel. Nibbles lie — strike only when the bobber plunges.
+  Then hold to reel and ease off when the line tension reddens, or it snaps.
+  Keys <b>1–4</b> tie on bait, <b>B</b> opens the creel log &amp; market, <b>S</b> sells the creel,
+  <b>M</b> mutes. Twelve species feed between golden hour and first stars; the harbour board always
+  has an errand, and something large lives in the channel after dark.
+</p>
+<script>
+  if (new URLSearchParams(window.location.search).has('shot')) {
+    document.body.classList.add('shot');
+  }
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
